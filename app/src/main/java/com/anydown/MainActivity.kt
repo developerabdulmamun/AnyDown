@@ -121,7 +121,8 @@ class MainActivity : Activity() {
             kind = try {
                 val info = YoutubeDL.getInstance().getInfo(url)
                 thumb = info.thumbnail
-                if (info.vcodec == "none" || info.ext in listOf("mp3", "m4a", "opus")) 1 else 0
+                                val noVideo = info.formats?.let { list -> list.isNotEmpty() && list.all { it.vcodec == "none" } } == true
+                if (noVideo || info.ext in listOf("mp3", "m4a", "opus")) 1 else 0
             } catch (e: Exception) {
                 thumb = pageImage(url) ?: throw e
                 2
